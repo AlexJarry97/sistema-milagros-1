@@ -1,12 +1,12 @@
 /* ARCHIVO GENERADO AUTOMATICAMENTE POR web/build_site.py — NO EDITAR A MANO */
 /* Fuente de verdad: web/data/site_content.json */
 window.MILAGROS_SITE_CONFIG = {
-  "schema_version": "2.1",
+  "schema_version": "2.3",
   "surface_contract": "iterable_surface",
   "scene_3d": {
     "glb_src": "assets/milagros1_workcell_3d.glb",
     "poster_src": "assets/hero_3d_poster.webp",
-    "poster_alt": "Vista 3D industrial de Sistema Milagros 1 conectado al bloque UV-Vis Flow-Spec A-201 y al microscopio OpenScope MX",
+    "poster_alt": "Vista 3D conceptual de Sistema Milagros 1 conectado al bloque UV-Vis Flow-Spec A-201 y al microscopio OpenScope MX",
     "storage_key": "milagros_practica",
     "default_practice": "cinetica",
     "boot_timeout_ms": 12000,
@@ -17,10 +17,10 @@ window.MILAGROS_SITE_CONFIG = {
   "practices": [
     {
       "id": "cinetica",
-      "label": "Cinética OD600",
+      "label": "Cinética OD",
       "tool": "T1",
-      "caption_text": "La pipeta T1 dosifica alícuotas hacia UV-Vis A-201 (600 nm) con registro triplicado SHA-256.",
-      "readout": "Simulado · T1 · 600 nm · A-201",
+      "caption_text": "La pipeta T1 dosifica alícuotas hacia UV-Vis A-201 (canales AS7341 590/630 nm) con registro triplicado SHA-256.",
+      "readout": "Simulado · T1 · 590/630 nm · A-201",
       "recommended_modules": [
         "opt-mili1",
         "opt-uvvis",
@@ -41,8 +41,8 @@ window.MILAGROS_SITE_CONFIG = {
       "id": "uvvis",
       "label": "UV-Vis 260/280",
       "tool": "T2",
-      "caption_text": "La jeringa PTFE T2 alimenta la cubeta de cuarzo JGS1 con doble haz UV-C (260/280 nm) e interlock físico de tapa en GPIO 7.",
-      "readout": "Simulado · T2 · 260/280 nm + AS7341 · GPIO 7",
+      "caption_text": "La jeringa PTFE T2 alimenta la cubeta de cuarzo JGS1 con doble haz UV-C (260/280 nm) e interlock serie físico ZSL-201.",
+      "readout": "Simulado · T2 · 260/280 nm + AS7341 · ZSL-201",
       "recommended_modules": [
         "opt-uvvis"
       ],
@@ -61,8 +61,8 @@ window.MILAGROS_SITE_CONFIG = {
       "id": "choque",
       "label": "Choque 95/2 °C",
       "tool": "T3",
-      "caption_text": "La pinza Viton T3 traslada tubos entre el bloque seco 95 °C Anti-Pop, 2 °C y la centrífuga C-101 sobre isla Sorbothane 50D.",
-      "readout": "Simulado · T3 · 95 °C -> 2 °C · Sorbothane 50D",
+      "caption_text": "La pinza Viton T3 traslada tubos acuosos entre el bloque seco 95 °C Anti-Pop, 2 °C (132 s) y la centrífuga C-101 sobre Sorbothane 50D.",
+      "readout": "Simulado · T3 · 95 °C → 2 °C · Sorbothane 50D",
       "recommended_modules": [
         "opt-mili1",
         "opt-uvvis"
@@ -80,10 +80,10 @@ window.MILAGROS_SITE_CONFIG = {
     },
     {
       "id": "microscopia",
-      "label": "Microscopía IA",
+      "label": "Microscopía DPC",
       "tool": "T4",
-      "caption_text": "T4 prepara frotis a 35° sobre 6 laminillas y OpenScope MX enfoca a 46.8 nm/micropaso con iluminación DPC y campo oscuro.",
-      "readout": "Simulado · T4 · Frotis 35° · Z-Stack 46.8 nm",
+      "caption_text": "T4 realiza frotis mecánico a 35° sobre 6 laminillas y OpenScope MX enfoca a 46.9 nm/micropaso con iluminación DPC y campo oscuro.",
+      "readout": "Simulado · T4 · Frotis 35° · Z-Stack 46.9 nm",
       "recommended_modules": [
         "opt-openscope"
       ],
@@ -118,7 +118,7 @@ window.MILAGROS_SITE_CONFIG = {
       },
       {
         "id": "opt-openscope",
-        "title": "OpenScope MX (Microscopía IA)",
+        "title": "OpenScope MX (Microscopía computacional)",
         "price_mxn": 4790,
         "default_selected": true,
         "exclusive_group": null

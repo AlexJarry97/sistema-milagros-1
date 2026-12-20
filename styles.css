@@ -1024,6 +1024,10 @@ article[id] {
   background: var(--nopal-soft);
   color: #105536;
 }
+.pill-simulated {
+  background: var(--turquesa-soft);
+  color: var(--obsidiana);
+}
 .pill-pending {
   background: var(--oro-soft);
   color: #6B4700;
