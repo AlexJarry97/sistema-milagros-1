@@ -312,27 +312,27 @@
     <section id="planos" class="section section--stone">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Planos de ingeniería (PE-01 a PE-09)</h2>
-          <p class="section-desc">Balance de masa cerrado (7.745 g entrada = 7.745 g salida) con simbología oficial ISO 10628, ANSI/ISA-5.1 y NOM-001-SEDE.</p>
+          <h2 class="section-title">Planos de ingeniería (PE-01 a PE-10 + P&amp;ID 3D)</h2>
+          <p class="section-desc">Balance de masa cerrado (7.745 g entrada = 7.745 g salida), distribución de luminarias NOM-025-STPS y gemelo espacial P&amp;ID 3D con simbología oficial ISO 10628, ANSI/ISA-5.1 y NOM.</p>
         </div>
 
         <div class="filter-row" role="group" aria-label="Filtrar planos por categoría">
-          <button class="filter-btn is-active" type="button" aria-pressed="true" data-filter="all">Todos (9)</button>
-          <button class="filter-btn" type="button" aria-pressed="false" data-filter="proceso">Proceso (3)</button>
+          <button class="filter-btn is-active" type="button" aria-pressed="true" data-filter="all">Todos (11)</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="proceso">Proceso y 3D (4)</button>
           <button class="filter-btn" type="button" aria-pressed="false" data-filter="control">Control (3)</button>
-          <button class="filter-btn" type="button" aria-pressed="false" data-filter="construccion">Instalación (3)</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="construccion">Instalación y NOM (4)</button>
         </div>
 
         <div class="plans-grid">
           <article class="plan-card" data-cat="proceso">
-            <button class="plan-trigger" type="button" data-lightbox="assets/pe_01.jpg" data-title="PE-01: Diagrama de bloques de proceso (BFD)">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_01.jpg" data-title="PE-01: Diagrama de bloques de proceso y tratamiento de residuos (BFD)">
               <span class="plan-thumb">
-                <img src="assets/pe_01.jpg" alt="PE-01: Diagrama de bloques de proceso (BFD)" width="640" height="420" loading="lazy" />
+                <img src="assets/pe_01.jpg" alt="PE-01: Diagrama de bloques de proceso y tratamiento de residuos (BFD)" width="640" height="420" loading="lazy" />
               </span>
               <span class="plan-meta">
                 <span class="plan-code" translate="no">PE-01</span>
                 <strong class="plan-title">Diagrama de bloques (BFD)</strong>
-                <span class="plan-summary">ISO 10628-1 · Separación biológica y química.</span>
+                <span class="plan-summary">ISO 10628-1 · Separación biológica, química y residuos NOM.</span>
               </span>
             </button>
           </article>
@@ -349,14 +349,26 @@
             </button>
           </article>
           <article class="plan-card" data-cat="proceso">
-            <button class="plan-trigger" type="button" data-lightbox="assets/pe_03.jpg" data-title="PE-03: Tuberías e instrumentación (ANSI/ISA-5.1)">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_03.jpg" data-title="PE-03: Tuberías e instrumentación normalizado (ANSI/ISA-5.1)">
               <span class="plan-thumb">
-                <img src="assets/pe_03.jpg" alt="PE-03: Tuberías e instrumentación (ANSI/ISA-5.1)" width="640" height="420" loading="lazy" />
+                <img src="assets/pe_03.jpg" alt="PE-03: Tuberías e instrumentación normalizado (ANSI/ISA-5.1)" width="640" height="420" loading="lazy" />
               </span>
               <span class="plan-meta">
                 <span class="plan-code" translate="no">PE-03</span>
-                <strong class="plan-title">Tuberías e instrumentación (P&amp;ID)</strong>
+                <strong class="plan-title">Tuberías e instrumentación (P&amp;ID 2D)</strong>
                 <span class="plan-summary">ANSI/ISA-5.1 · 16 tags, clases A1/B1/C1 y matriz SIS.</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="proceso">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_03d.jpg" data-title="PE-03D: P&amp;ID Isométrico 3D de doble nivel (ANSI/ISA-5.1 + ISO 6412-2)">
+              <span class="plan-thumb">
+                <img src="assets/pe_03d.jpg" alt="PE-03D: P&amp;ID Isométrico 3D de doble nivel (ANSI/ISA-5.1 + ISO 6412-2)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-03D</span>
+                <strong class="plan-title">P&amp;ID Isométrico 3D (Gemelo Espacial)</strong>
+                <span class="plan-summary">Proyección 30° · Equipos 3D, tuberías PTFE y 16 tags ISA-5.1.</span>
               </span>
             </button>
           </article>
@@ -432,6 +444,18 @@
               </span>
             </button>
           </article>
+          <article class="plan-card" data-cat="construccion">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_10.jpg" data-title="PE-10: Distribución de luminarias (NOM-025-STPS) y seguridad industrial">
+              <span class="plan-thumb">
+                <img src="assets/pe_10.jpg" alt="PE-10: Distribución de luminarias (NOM-025-STPS) y seguridad industrial" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-10</span>
+                <strong class="plan-title">Luminarias NOM-025 y Seguridad</strong>
+                <span class="plan-summary">6 paneles LED UGR &lt; 19 (648 lux calc.), malla P1–P9, EPP 2024 y NOM-036.</span>
+              </span>
+            </button>
+          </article>
         </div>
       </div>
     </section>
@@ -452,8 +476,8 @@
             <div class="kpi-label">Interferencia geométrica auditada en 29 subsistemas CAD</div>
           </div>
           <div class="kpi-item">
-            <div class="kpi-val">7.745 g</div>
-            <div class="kpi-label">Balance de materia cerrado (error 0.000 g) y 27 pruebas de software aprobadas</div>
+            <div class="kpi-val">16 normas</div>
+            <div class="kpi-label">Marco MX/ISO/ICH verificado en diseño, balance cerrado 7.745 g y 31 pruebas aprobadas</div>
           </div>
           <div class="kpi-item">
             <div class="kpi-val">&lt;= 3 N</div>
@@ -473,10 +497,10 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>CAD 3D, planos DXF 1:1 y paquete PE-01 a PE-09</strong></td>
-                <td>Ensambles STEP sin colisión, 45 números de parte estándar y 9 planos ISA-5.1 / ISO 10628 / NOM.</td>
+                <td><strong>CAD 3D, planos DXF 1:1 y paquete PE-01 a PE-10 + P&amp;ID 3D</strong></td>
+                <td>Ensambles STEP sin colisión, 45 números de parte estándar, 10 planos 2D + P&amp;ID 3D y cálculo fotométrico NOM-025.</td>
                 <td><span class="pill-state pill-pass">Verificado CAD (TRL 3–4)</span></td>
-                <td>Impresión de piezas 3D y ajuste con vernier sobre equipos UPIIG.</td>
+                <td>Impresión de piezas 3D, ajuste con vernier y medición con luxómetro en UPIIG.</td>
               </tr>
               <tr>
                 <td><strong>Cambiador Maxwell, anticolisión y BioSep-OS</strong></td>
@@ -575,7 +599,7 @@
           <li><a href="#inicio">Simulación 3D</a></li>
           <li><a href="#modulos">Módulos del sistema</a></li>
           <li><a href="#configurador">Configurador modular</a></li>
-          <li><a href="#planos">Planos PE-01 a PE-09</a></li>
+          <li><a href="#planos">Planos PE-01 a PE-10 + 3D</a></li>
         </ul>
       </div>
       <div>
@@ -585,7 +609,7 @@
     </div>
     <div class="footer-bottom">
       <span>Dedicado a Milagros, a Mary y a estudiantes neurodivergentes · Atkinson Hyperlegible</span>
-      <span>Sistema Milagros 1 · IPN-UPIIG · Rev. 2.1</span>
+      <span>Sistema Milagros 1 · IPN-UPIIG · Rev. 2.2</span>
     </div>
   </footer>
 
