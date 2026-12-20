@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<!-- ARCHIVO PRE-RENDERIZADO POR web/build_site.py DESDE web/data/site_content.json (ZERO-HARDCODING) -->
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Milagros 1: OpenLab MX | Laboratorio Automatizado Accesible IPN-UPIIG</title>
+  <meta name="description" content="Sistema Milagros 1 (OpenLab MX): celda bioanalítica CNC modular, espectrofotómetro UV-Vis doble haz y microscopía IA OpenScope MX para laboratorios públicos IPN y UNAM." />
+  <meta name="theme-color" content="#F6F1E9" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1E33'/%3E%3Cpolygon points='32,6 40,24 58,32 40,40 32,58 24,40 6,32 24,24' fill='none' stroke='%2300C4C4' stroke-width='4'/%3E%3Cpolygon points='32,14 38,26 50,32 38,38 32,50 26,38 14,32 26,26' fill='%23B84424' stroke='%23E6A82E' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23E6A82E'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/AtkinsonHyperlegible-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="fonts/AtkinsonHyperlegible-Bold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navegación principal">
+      <a class="brand-mark" href="#inicio" translate="no">
+        <svg class="brand-star" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+          <polygon points="32,4 40,24 60,32 40,40 32,60 24,40 4,32 24,24" fill="none" stroke="#065E72" stroke-width="3.6" />
+          <polygon points="32,12 38,26 52,32 38,38 32,52 26,38 12,32 26,26" fill="#B84424" stroke="#E6A82E" stroke-width="2.2" />
+          <circle cx="32" cy="32" r="5" fill="#E6A82E" />
+        </svg>
+        <span class="brand-name">MILAGROS <span class="brand-num">1</span></span>
+        <span class="brand-tag">IPN-UPIIG</span>
+      </a>
+
+      <div class="nav-links-desktop">
+          <a class="nav-link" href="#modulos">Módulos</a>
+          <a class="nav-link" href="#configurador">Configurador</a>
+          <a class="nav-link" href="#planos">Planos</a>
+          <a class="nav-link" href="#ficha">Estado TRL</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="calm-toggle" class="nav-calm-btn" type="button" aria-pressed="false" title="Pausa o reanuda todas las animaciones">
+          <span id="calm-label">Modo Calma</span>
+        </button>
+        <button id="mobile-menu-btn" class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+          Menú
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <div class="mobile-nav-inner">
+        <a class="mobile-nav-link" href="#modulos">Módulos</a>
+        <a class="mobile-nav-link" href="#configurador">Configurador</a>
+        <a class="mobile-nav-link" href="#planos">Planos</a>
+        <a class="mobile-nav-link" href="#ficha">Estado TRL</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section id="inicio" class="hero-stage">
+      <div class="hero-header-row">
+        <h1 class="hero-headline">Automatiza tu laboratorio sin reemplazar tus equipos</h1>
+        <div class="hero-aside">
+          <p class="hero-lead">Celda CNC bimodal, UV-Vis doble haz y microscopía IA alrededor de los microscopios y campanas que ya existen en el IPN y la UNAM, por menos del 10% del costo comercial.</p>
+          <a class="cta-barro-btn" href="#configurador">Cotizar práctica</a>
+        </div>
+      </div>
+
+      <div class="stage-shell" data-escena="milagros-workcell" data-practica="cinetica">
+        <div class="scene-viewport">
+          <div class="scene-poster-layer">
+            <img id="hero-poster-img" class="hero-poster-img" src="assets/hero_3d_poster.webp" alt="Vista 3D industrial de Sistema Milagros 1 conectado al bloque UV-Vis Flow-Spec A-201 y al microscopio OpenScope MX" width="1380" height="620" fetchpriority="high" />
+          </div>
+          <div class="webgl-host" data-webgl-host="true"></div>
+
+          <div class="scene-corner-tools" role="group" aria-label="Herramientas de inspección 3D">
+            <button id="scene-explode-btn" class="corner-tool-btn" type="button" aria-pressed="false">Despiece</button>
+            <button id="scene-xray-btn" class="corner-tool-btn" type="button" aria-pressed="false">Rayos X</button>
+            <button id="scene-reset-cam" class="corner-tool-btn" type="button" aria-label="Centrar cámara 3D" hidden>Centrar</button>
+          </div>
+        </div>
+
+        <div class="stage-dock">
+          <fieldset class="practice-segmented">
+            <legend class="sr-only">Elige una práctica de laboratorio UPIIG</legend>
+              <label class="practice-seg" for="pr-cinetica">
+                <input id="pr-cinetica" class="sr-only" type="radio" name="practica-upiig" value="cinetica" checked />
+                <span class="practice-seg-body">
+                  <span class="practice-code" translate="no">T1</span>
+                  <span>Cinética OD600</span>
+                </span>
+              </label>
+              <label class="practice-seg" for="pr-uvvis">
+                <input id="pr-uvvis" class="sr-only" type="radio" name="practica-upiig" value="uvvis" />
+                <span class="practice-seg-body">
+                  <span class="practice-code" translate="no">T2</span>
+                  <span>UV-Vis 260/280</span>
+                </span>
+              </label>
+              <label class="practice-seg" for="pr-choque">
+                <input id="pr-choque" class="sr-only" type="radio" name="practica-upiig" value="choque" />
+                <span class="practice-seg-body">
+                  <span class="practice-code" translate="no">T3</span>
+                  <span>Choque 95/2 °C</span>
+                </span>
+              </label>
+              <label class="practice-seg" for="pr-microscopia">
+                <input id="pr-microscopia" class="sr-only" type="radio" name="practica-upiig" value="microscopia" />
+                <span class="practice-seg-body">
+                  <span class="practice-code" translate="no">T4</span>
+                  <span>Microscopía IA</span>
+                </span>
+              </label>
+          </fieldset>
+
+          <div class="stage-readout-wrap">
+            <span id="phase-readout" class="telemetry-readout">Simulado · T1 · 600 nm · A-201</span>
+          </div>
+        </div>
+
+        <p id="phase-caption" class="stage-caption">La pipeta T1 dosifica alícuotas hacia UV-Vis A-201 (600 nm) con registro triplicado SHA-256.</p>
+      </div>
+    </section>
+
+    <section id="modulos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Tres módulos independientes que trabajan juntos</h2>
+          <p class="section-desc">Empieza con el banco visible (~1,850 MXN) y agrega UV-Vis, microscopía IA o la celda CNC cuando tu laboratorio los necesite.</p>
+        </div>
+
+        <div class="modules-stack">
+        <article id="mod-mili1" class="module-row">
+          <div class="module-copy">
+            <span class="module-cat">Celda CNC bimodal</span>
+            <h3>Sistema Milagros 1 (BioSep-Workcell Q3)</h3>
+            <p class="module-desc">Automatiza pipeteo repetitivo, choques térmicos secos y centrifugación dentro de una campana estándar de 1,200 mm, eliminando fatiga y errores por temblor de manos.</p>
+            <ul class="module-bullets">
+              <li>Cambiador Maxwell con cerrojo activo (68.6 N) para pipeta T1, jeringa PTFE T2, pinza T3 y frotis T4.</li>
+              <li>Bloque seco Anti-Pop (95 °C y 2 °C) sin baño María y centrífuga de 6,000 RPM sobre isla flotante Sorbothane 50D.</li>
+              <li>Paro STO de 24 V, fusible axial en Z a 5.08 N y bitácora continua en Raspberry Pi 5.</li>
+            </ul>
+            <div class="module-specs">
+              <span class="module-price">Objetivo ~34,895 MXN</span>
+              <span class="module-status">CAD 0.000 mm³ · TRL 3–4</span>
+            </div>
+          </div>
+          <div class="module-visual">
+            <div class="media-stage" data-media-host="mili1-media">
+              <video id="mili1-media-video" class="module-video" autoplay muted loop playsinline poster="assets/q3_hero.jpg" width="720" height="484" aria-label="Ciclo cinemático 3D de Sistema Milagros 1 cambiando herramienta y cargando la centrífuga">
+                <source src="assets/q3_arms_kinematic_cycle.mp4" type="video/mp4" />
+              </video>
+              <img id="mili1-media" class="module-img" src="assets/q3_hero.jpg" alt="Ciclo cinemático 3D de Sistema Milagros 1 cambiando herramienta y cargando la centrífuga" width="720" height="484" loading="lazy" hidden />
+            </div>
+            <div class="media-switcher" data-target="mili1-media">
+              <button class="media-tab is-active" type="button" aria-pressed="true" data-kind="video" data-src="assets/q3_arms_kinematic_cycle.mp4" data-poster="assets/q3_hero.jpg" data-alt="Sistema Milagros 1 (BioSep-Workcell Q3) — Ciclo 3D">Ciclo 3D</button>
+              <button class="media-tab" type="button" aria-pressed="false" data-kind="image" data-src="assets/wada_nano_06_maxwell.jpg" data-poster="" data-alt="Sistema Milagros 1 (BioSep-Workcell Q3) — Corte Maxwell">Corte Maxwell</button>
+              <button class="media-tab" type="button" aria-pressed="false" data-kind="image" data-src="assets/wada_nano_03_pipeta_sorbothane.jpg" data-poster="" data-alt="Sistema Milagros 1 (BioSep-Workcell Q3) — Pipeta T1">Pipeta T1</button>
+            </div>
+          </div>
+        </article>
+
+        <article id="mod-uvvis" class="module-row module-row--reverse">
+          <div class="module-copy">
+            <span class="module-cat">Espectrofotometría doble haz</span>
+            <h3>UV-Vis Flow-Spec (Bloque Óptico A-201)</h3>
+            <p class="module-desc">Opera portátil sobre la mesa desde el día 1 o acoplado al flujo PTFE de Milagros 1, con módulo de validación estadística ICH Q2(R2) y Bland-Altman.</p>
+            <ul class="module-bullets">
+              <li>Doble haz UV-C pulsado (260/280 nm) que cancela deriva térmica con microswitch físico de tapa en GPIO 7.</li>
+              <li>Ocho canales visibles (415–680 nm) con sensor AS7341 en cubeta de cuarzo JGS1 de 10 × 10 mm.</li>
+              <li>Captura USB en Modo Sin Prisa: una tecla guarda triplicados (n = 3) en CSV con firma SHA-256.</li>
+            </ul>
+            <div class="module-specs">
+              <span class="module-price">Arranca en ~1,850 MXN · Completo ~4,980 MXN</span>
+              <span class="module-status">Firmware v1.1 · Pendiente en laboratorio</span>
+            </div>
+          </div>
+          <div class="module-visual">
+            <div class="media-stage" data-media-host="uvvis-media">
+              <img id="uvvis-media" class="module-img" src="assets/wada_nano_01_uv_vis.jpg" alt="Corte técnico del bloque óptico UV-Vis Flow-Spec con doble haz UV y sensor AS7341" width="720" height="484" loading="lazy" />
+            </div>
+            <div class="media-switcher" data-target="uvvis-media">
+              <button class="media-tab is-active" type="button" aria-pressed="true" data-kind="image" data-src="assets/wada_nano_01_uv_vis.jpg" data-poster="" data-alt="UV-Vis Flow-Spec (Bloque Óptico A-201) — Corte óptico">Corte óptico</button>
+              <button class="media-tab" type="button" aria-pressed="false" data-kind="image" data-src="assets/uv_vis_iso.jpg" data-poster="" data-alt="UV-Vis Flow-Spec (Bloque Óptico A-201) — Cartucho 3D">Cartucho 3D</button>
+              <button class="media-tab" type="button" aria-pressed="false" data-kind="image" data-src="assets/fig_toolchanger_fmea.jpg" data-poster="" data-alt="UV-Vis Flow-Spec (Bloque Óptico A-201) — Análisis FMEA">Análisis FMEA</button>
+            </div>
+          </div>
+        </article>
+
+        <article id="mod-openscope" class="module-row">
+          <div class="module-copy">
+            <span class="module-cat">Microscopía IA sin taladrar</span>
+            <h3>OpenScope MX y propuesta vegetal T6</h3>
+            <p class="module-desc">Se acopla en menos de 5 minutos a equipos reales del IPN y la UNAM (Olympus CX31, Labomed CxL, Zeiss Primostar 3 y estereoscopios de 30.5 mm) sin hacer barrenos.</p>
+            <ul class="module-bullets">
+              <li>Enfoque motorizado GT2 (46.8 nm/micropaso) con Z-Stack y pantalla grande para evitar fatiga visual.</li>
+              <li>Iluminación computacional DPC y campo oscuro para cámara Neubauer, UFC en Petri y halos.</li>
+              <li>Reparable en menos de 15 minutos con tornillería M3/M5 estándar y propuesta futura de corte frío T6.</li>
+            </ul>
+            <div class="module-specs">
+              <span class="module-price">Kit completo ~4,790 MXN</span>
+              <span class="module-status">9 perfiles IPN/UNAM · Pendiente en laboratorio</span>
+            </div>
+          </div>
+          <div class="module-visual">
+            <div class="media-stage" data-media-host="scope-media">
+              <img id="scope-media" class="module-img" src="assets/nano_01_mesa_upiig.jpg" alt="Ecosistema OpenLab MX integrado sobre mesa de laboratorio UPIIG junto a microscopio Olympus CX31" width="720" height="484" loading="lazy" />
+            </div>
+            <div class="media-switcher" data-target="scope-media">
+              <button class="media-tab is-active" type="button" aria-pressed="true" data-kind="image" data-src="assets/nano_01_mesa_upiig.jpg" data-poster="" data-alt="OpenScope MX y propuesta vegetal T6 — Mesa UPIIG">Mesa UPIIG</button>
+              <button class="media-tab" type="button" aria-pressed="false" data-kind="image" data-src="assets/wada_nano_02_openscope.jpg" data-poster="" data-alt="OpenScope MX y propuesta vegetal T6 — Despiece">Despiece</button>
+              <button class="media-tab" type="button" aria-pressed="false" data-kind="image" data-src="assets/wada_nano_07_t6_semillas.jpg" data-poster="" data-alt="OpenScope MX y propuesta vegetal T6 — Corte T6">Corte T6</button>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="configurador" class="section section--stone">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Calcula el costo de tu configuración</h2>
+          <p class="section-desc">Elige los módulos para tu escuela o laboratorio. Etapa 1A y UV-Vis Completo son alternativas entre sí para evitar cobro doble.</p>
+        </div>
+
+        <div class="configurator-grid">
+          <div class="cfg-options-grid">
+            <button class="cfg-option" type="button" data-opt-id="opt-1a" aria-pressed="false">
+              <div class="cfg-opt-top">
+                <span class="cfg-opt-code">Óptica UV-Vis · Alternativa 1</span>
+                <span class="cfg-check" aria-hidden="true"></span>
+              </div>
+              <h3>Banco Visible UV-Vis (Etapa 1A)</h3>
+              <p>Colorimetría de 8 canales (415–680 nm) con ESP32-S3 y captura USB Modo Sin Prisa para docencia.</p>
+              <div class="cfg-opt-price">~1,850 MXN</div>
+            </button>
+            <button class="cfg-option is-selected" type="button" data-opt-id="opt-uvvis" aria-pressed="true">
+              <div class="cfg-opt-top">
+                <span class="cfg-opt-code">Óptica UV-Vis · Alternativa 2 (incluye Etapa 1A)</span>
+                <span class="cfg-check" aria-hidden="true">✓</span>
+              </div>
+              <h3>UV-Vis Flow-Spec Completo</h3>
+              <p>Suma doble haz UV-C (260/280 nm), interlock de tapa GPIO 7, bombas PTFE y módulo ICH Q2(R2).</p>
+              <div class="cfg-opt-price">~4,980 MXN</div>
+            </button>
+            <button class="cfg-option is-selected" type="button" data-opt-id="opt-openscope" aria-pressed="true">
+              <div class="cfg-opt-top">
+                <span class="cfg-opt-code">Microscopía · Acople universal</span>
+                <span class="cfg-check" aria-hidden="true">✓</span>
+              </div>
+              <h3>OpenScope MX (Microscopía IA)</h3>
+              <p>Acople sin taladrar para Olympus CX31 y estereoscopios: enfoque GT2 Z-Stack y conteo celular asistido.</p>
+              <div class="cfg-opt-price">~4,790 MXN</div>
+            </button>
+            <button class="cfg-option" type="button" data-opt-id="opt-mili1" aria-pressed="false">
+              <div class="cfg-opt-top">
+                <span class="cfg-opt-code">Robótica · Celda CNC</span>
+                <span class="cfg-check" aria-hidden="true"></span>
+              </div>
+              <h3>Celda CNC Sistema Milagros 1</h3>
+              <p>Cambiador Maxwell (T1–T4), bloque seco Anti-Pop 95/2 °C, centrífuga Sorbothane 6,000 RPM y paro STO 24 V.</p>
+              <div class="cfg-opt-price">~34,895 MXN</div>
+            </button>
+          </div>
+
+          <aside class="cfg-summary-card">
+            <div class="cfg-summary-head">
+              <span class="cfg-summary-label">Inversión estimada OpenLab MX</span>
+              <span id="cfg-savings-badge" class="cfg-savings-badge" aria-live="polite">~97.8% ahorro</span>
+            </div>
+            <div id="cfg-total-mxn" class="cfg-total-val" aria-live="polite">~9,770 MXN</div>
+            <div class="cfg-compare-row">
+              <span>Referencia comercial cerrada</span>
+              <s>450,000+ MXN</s>
+            </div>
+            <p class="cfg-compat-text">Perfiles CAD de acople: Olympus CX31, Labomed CxL, Zeiss Primostar 3 y estereoscopios de 30.5 mm.</p>
+            <div class="cfg-actions">
+              <button id="cfg-copy-btn" class="cta-barro-btn cfg-cta-full" type="button">Copiar cotización</button>
+              <a class="cfg-secondary-link" href="#planos">Ver 9 planos</a>
+            </div>
+            <p id="cfg-copy-status" class="cfg-copy-status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="accesibilidad" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">En honor a Milagros, a Mary y a estudiantes con dislexia y TDAH</h2>
+        </div>
+
+        <div class="accessibility-grid">
+          <article class="access-card">
+            <h3>Para Mary y científicas con distrofia muscular</h3>
+            <p>Operación completa desde estación sentada o silla de ruedas: mesa a 740 mm con despeje de rodillas &gt;= 680 mm, alcance frontal &lt;= 400 mm, microscopio en pantalla grande y paro de palma.</p>
+            <p class="access-stat">Fuerza manual &lt;= 3 N · Modo Sin Prisa sin límite de tiempo</p>
+          </article>
+          <article class="access-card">
+            <h3>Para exalumnos con dislexia y TDAH</h3>
+            <p>Toda la documentación, planos y software usan tipografía Atkinson Hyperlegible, fondo mineral Cantera sin destello blanco, bloques cortos y botón Modo Calma que congela cada animación.</p>
+            <p class="access-stat">Atkinson Hyperlegible · Modo Calma global</p>
+          </article>
+          <article class="access-card">
+            <h3>En honor a Milagros y laboratorios públicos</h3>
+            <p>Pensado para construirse y repararse en menos de 15 minutos con tornillería M3/M5 de ferretería en el IPN, la UNAM o escuelas públicas sin licencias cerradas.</p>
+            <p class="access-stat">Costo &lt; 10% comercial · Reparación &lt; 15 min</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" class="section section--stone">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Planos de ingeniería (PE-01 a PE-09)</h2>
+          <p class="section-desc">Balance de masa cerrado (7.745 g entrada = 7.745 g salida) con simbología oficial ISO 10628, ANSI/ISA-5.1 y NOM-001-SEDE.</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filtrar planos por categoría">
+          <button class="filter-btn is-active" type="button" aria-pressed="true" data-filter="all">Todos (9)</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="proceso">Proceso (3)</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="control">Control (3)</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="construccion">Instalación (3)</button>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card" data-cat="proceso">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_01.jpg" data-title="PE-01: Diagrama de bloques de proceso (BFD)">
+              <span class="plan-thumb">
+                <img src="assets/pe_01.jpg" alt="PE-01: Diagrama de bloques de proceso (BFD)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-01</span>
+                <strong class="plan-title">Diagrama de bloques (BFD)</strong>
+                <span class="plan-summary">ISO 10628-1 · Separación biológica y química.</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="proceso">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_02.jpg" data-title="PE-02: Diagrama de flujo y balance de materia (PFD)">
+              <span class="plan-thumb">
+                <img src="assets/pe_02.jpg" alt="PE-02: Diagrama de flujo y balance de materia (PFD)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-02</span>
+                <strong class="plan-title">Flujo y balance (PFD)</strong>
+                <span class="plan-summary">ISO 10628-2 · 8 corrientes · 7.745 g exactos.</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="proceso">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_03.jpg" data-title="PE-03: Tuberías e instrumentación (ANSI/ISA-5.1)">
+              <span class="plan-thumb">
+                <img src="assets/pe_03.jpg" alt="PE-03: Tuberías e instrumentación (ANSI/ISA-5.1)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-03</span>
+                <strong class="plan-title">Tuberías e instrumentación (P&amp;ID)</strong>
+                <span class="plan-summary">ANSI/ISA-5.1 · 16 tags, clases A1/B1/C1 y matriz SIS.</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="control">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_04.jpg" data-title="PE-04: Diagrama de lazos de control (ANSI/ISA-5.4)">
+              <span class="plan-thumb">
+                <img src="assets/pe_04.jpg" alt="PE-04: Diagrama de lazos de control (ANSI/ISA-5.4)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-04</span>
+                <strong class="plan-title">Lazos de control</strong>
+                <span class="plan-summary">Lazo 201 (UV-Vis GPIO 7) y Lazo 101 (Peltier y STO).</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="control">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_05.jpg" data-title="PE-05: Servicios auxiliares UPIIG (UFD)">
+              <span class="plan-thumb">
+                <img src="assets/pe_05.jpg" alt="PE-05: Servicios auxiliares UPIIG (UFD)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-05</span>
+                <strong class="plan-title">Servicios auxiliares (UFD)</strong>
+                <span class="plan-summary">127 V / UPS, campana, cero agua de enfriamiento y NOM.</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="construccion">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_06.jpg" data-title="PE-06: Ubicación y elevación (ergonomía Mary)">
+              <span class="plan-thumb">
+                <img src="assets/pe_06.jpg" alt="PE-06: Ubicación y elevación (ergonomía Mary)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-06</span>
+                <strong class="plan-title">Layout y elevación accesible</strong>
+                <span class="plan-summary">Planta y alzado en mm · Corredores &gt;= 250 mm · Mesa 740 mm.</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="construccion">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_07.jpg" data-title="PE-07: Isométrico 30° de tuberías PTFE (ISO 6412-2)">
+              <span class="plan-thumb">
+                <img src="assets/pe_07.jpg" alt="PE-07: Isométrico 30° de tuberías PTFE (ISO 6412-2)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-07</span>
+                <strong class="plan-title">Isométrico 30° de PTFE</strong>
+                <span class="plan-summary">ISO 6412-2 · Flujo ascendente anti-burbujas.</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="control">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_08.jpg" data-title="PE-08: Unifilar eléctrico y bus STO (NOM-001-SEDE)">
+              <span class="plan-thumb">
+                <img src="assets/pe_08.jpg" alt="PE-08: Unifilar eléctrico y bus STO (NOM-001-SEDE)" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-08</span>
+                <strong class="plan-title">Unifilar eléctrico y bus STO</strong>
+                <span class="plan-summary">NOM-001-SEDE · 5 V vigía frente a 24 V cortado por hardware.</span>
+              </span>
+            </button>
+          </article>
+          <article class="plan-card" data-cat="construccion">
+            <button class="plan-trigger" type="button" data-lightbox="assets/pe_09.jpg" data-title="PE-09: Emplazamiento UPIIG y soportes estructurales">
+              <span class="plan-thumb">
+                <img src="assets/pe_09.jpg" alt="PE-09: Emplazamiento UPIIG y soportes estructurales" width="640" height="420" loading="lazy" />
+              </span>
+              <span class="plan-meta">
+                <span class="plan-code" translate="no">PE-09</span>
+                <strong class="plan-title">Emplazamiento y soportes 3030</strong>
+                <span class="plan-summary">Pasillo silla de ruedas 1,400 mm e isla Sorbothane 50D.</span>
+              </span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ficha" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Qué está verificado hoy y qué falta medir en UPIIG</h2>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-item">
+            <div class="kpi-val">&lt; 10%</div>
+            <div class="kpi-label">Costo frente a estaciones comerciales (~44.7k MXN completo · ~1.85k arranque)</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-val">0.000 mm³</div>
+            <div class="kpi-label">Interferencia geométrica auditada en 29 subsistemas CAD</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-val">7.745 g</div>
+            <div class="kpi-label">Balance de materia cerrado (error 0.000 g) y 27 pruebas de software aprobadas</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-val">&lt;= 3 N</div>
+            <div class="kpi-label">Fuerza manual máxima requerida y Modo Sin Prisa para ergonomía Mary</div>
+          </div>
+        </div>
+
+        <div class="trl-table-wrap">
+          <table class="trl-table">
+            <thead>
+              <tr>
+                <th>Frente de ingeniería</th>
+                <th>Evidencia verificada actual</th>
+                <th>Estado</th>
+                <th>Siguiente paso en UPIIG</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CAD 3D, planos DXF 1:1 y paquete PE-01 a PE-09</strong></td>
+                <td>Ensambles STEP sin colisión, 45 números de parte estándar y 9 planos ISA-5.1 / ISO 10628 / NOM.</td>
+                <td><span class="pill-state pill-pass">Verificado CAD (TRL 3–4)</span></td>
+                <td>Impresión de piezas 3D y ajuste con vernier sobre equipos UPIIG.</td>
+              </tr>
+              <tr>
+                <td><strong>Cambiador Maxwell, anticolisión y BioSep-OS</strong></td>
+                <td>Simulación Monte Carlo (P95 = 16.2 um), choque vertical (5.08 N &lt; 9.77 N) y Modo Sin Prisa.</td>
+                <td><span class="pill-state pill-pass">Simulado y probado</span></td>
+                <td>Pruebas mecánicas en riel físico con sensores reales.</td>
+              </tr>
+              <tr>
+                <td><strong>Validación UV-Vis Flow-Spec (ICH Q2(R2))</strong></td>
+                <td>Firmware ESP32-S3 v1.1 (interlock tapa GPIO 7), captura USB y validador Bland-Altman.</td>
+                <td><span class="pill-state pill-pending">Pendiente en laboratorio</span></td>
+                <td>Curvas reales de Glucosa DNS, Bradford y ADN frente a espectrofotómetro UPIIG (n &gt;= 3).</td>
+              </tr>
+              <tr>
+                <td><strong>Microscopía IA OpenScope MX</strong></td>
+                <td>9 perfiles IPN/UNAM (Olympus CX31, Labomed CxL, Estereoscopio 30.5 mm) y algoritmo DPC/Z-Stack.</td>
+                <td><span class="pill-state pill-pending">Pendiente en laboratorio</span></td>
+                <td>Conteo doble ciego en cámara Neubauer (S. cerevisiae) y UFC (E. coli K-12).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details id="herencia" class="heritage-details">
+          <summary>Nota de identidad visual: raíces de Zacatecas (desde 1600), cosmología wixárika y reglas Sanzo Wada 60/30/10</summary>
+          <p class="heritage-desc">La estética combina Cantera Mineral (60 % base mate sin destello), Obsidiana Noche (30 % estructura y lectura) y Barro Zacatecas Tatewarí (10 % acento de acción), con micro-señales técnicas en Turquesa Haramara, Oro Maíz Tau y Verde Nopal.</p>
+          <div class="heritage-swatches">
+            <div class="heritage-swatch-item">
+              <span class="heritage-dot heritage-dot--cantera_mineral" aria-hidden="true"></span>
+              <div>
+                <strong>Cantera Mineral</strong>
+                <span>#F6F1E9 · 60 % · Base mate</span>
+              </div>
+            </div>
+            <div class="heritage-swatch-item">
+              <span class="heritage-dot heritage-dot--obsidiana_noche" aria-hidden="true"></span>
+              <div>
+                <strong>Obsidiana Noche</strong>
+                <span>#0B1E33 · 30 % · Texto y estructura</span>
+              </div>
+            </div>
+            <div class="heritage-swatch-item">
+              <span class="heritage-dot heritage-dot--barro_zacatecas" aria-hidden="true"></span>
+              <div>
+                <strong>Barro Zacatecas</strong>
+                <span>#B84424 · 10 % · Acento único</span>
+              </div>
+            </div>
+            <div class="heritage-swatch-item">
+              <span class="heritage-dot heritage-dot--turquesa_profunda" aria-hidden="true"></span>
+              <div>
+                <strong>Turquesa Haramara</strong>
+                <span>#065E72 · Señal óptica UV-Vis</span>
+              </div>
+            </div>
+            <div class="heritage-swatch-item">
+              <span class="heritage-dot heritage-dot--oro_tau" aria-hidden="true"></span>
+              <div>
+                <strong>Oro Maíz Tau</strong>
+                <span>#E6A82E · Guía de flujo 3D</span>
+              </div>
+            </div>
+            <div class="heritage-swatch-item">
+              <span class="heritage-dot heritage-dot--verde_nopal" aria-hidden="true"></span>
+              <div>
+                <strong>Verde Nopal</strong>
+                <span>#18744B · Estado verificado</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <strong id="lightbox-title">Vista ampliada de plano</strong>
+        <button id="lightbox-close" class="lightbox-close" type="button">Cerrar</button>
+      </div>
+      <img id="lightbox-img" src="assets/pe_01.jpg" alt="Vista ampliada de plano técnico" />
+    </div>
+  </div>
+
+  <div class="wixarika-hairline" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Sistema Milagros 1 · OpenLab MX</h3>
+        <p>Proyecto de titulación en Ingeniería Biotecnológica, IPN-UPIIG (Campus Guanajuato, Silao). Automatización científica abierta con raíces zacatecanas y diseño accesible.</p>
+      </div>
+      <div>
+        <h3>Navegación</h3>
+        <ul>
+          <li><a href="#inicio">Simulación 3D</a></li>
+          <li><a href="#modulos">Módulos del sistema</a></li>
+          <li><a href="#configurador">Configurador modular</a></li>
+          <li><a href="#planos">Planos PE-01 a PE-09</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Propiedad intelectual (IMPI)</h3>
+        <p>Vista previa técnica para revisión académica y de titularidad. Los planos constructivos detallados (.step / .dxf) y tolerancias finas se resguardan en repositorio privado durante la evaluación ante IMPI e INDAUTOR.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Dedicado a Milagros, a Mary y a estudiantes neurodivergentes · Atkinson Hyperlegible</span>
+      <span>Sistema Milagros 1 · IPN-UPIIG · Rev. 2.1</span>
+    </div>
+  </footer>
+
+  <script src="data/runtime_config.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="js/scene_bootstrap.mjs"></script>
+</body>
+</html>

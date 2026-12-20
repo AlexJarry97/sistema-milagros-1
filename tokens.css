@@ -1,0 +1,29 @@
+/* ARCHIVO GENERADO AUTOMATICAMENTE POR web/build_site.py — NO EDITAR A MANO */
+/* Fuente de verdad: docs/design/nierika_zacatecas_wada_palette.json */
+
+:root {
+  --obsidiana: #0B1E33;
+  --obsidiana-deep: #071525;
+  --obsidiana-soft: #132F4C;
+  --cantera: #F6F1E9;
+  --cantera-card: #FBF8F3;
+  --cantera-line: #DDD4C5;
+  --barro: #B84424;
+  --barro-dark: #933318;
+  --barro-brasa: #D45A34;
+  --turquesa-glow: #00C4C4;
+  --turquesa-deep: #065E72;
+  --turquesa-soft: #D7EFEF;
+  --oro-tau: #E6A82E;
+  --oro-soft: #FAF0D4;
+  --nopal: #18744B;
+  --nopal-soft: #D9EFE4;
+  --piedra-muted: #554D42;
+  --font-sans: "Atkinson Hyperlegible", "Verdana", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  --radius-control: 6px;
+  --radius-surface: 10px;
+  --shadow-overlay: 0 12px 32px rgba(11, 30, 51, 0.14);
+  --max-w: 1200px;
+  --stage-w: 1360px;
+}
